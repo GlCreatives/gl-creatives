@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GL créatives | Graphic Design Portfolio</title>
+
+<style>
+:root {
+  --bg: #080808;
+  --card: #151515;
+  --text: #f5f5f5;
+  --muted: #a7a7a7;
+  --accent: #c5f467;
+  --border: #303030;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 8, 8, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logo-mark {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #080808;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.logo span:last-child {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  color: var(--accent);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: var(--accent);
+  color: #101010;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #101010;
+}
+
+.hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  padding: 75px 0;
+}
+
+.tag {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(43px, 7vw, 76px);
+  letter-spacing: -3px;
+}
+
+h1 span,
+h2 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 25px 0;
+}
+
+.hero-image {
+  min-height: 370px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 70% 25%, #c5f467 0, transparent 40%),
+    linear-gradient(135deg, #222, #090909);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 30px;
+}
+
+.hero-placeholder {
+  text-align: center;
+}
+
+.hero-placeholder strong {
+  font-size: 100px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.hero-placeholder p {
+  margin: 10px 0 0;
+  color: white;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid #242424;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #222;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.04);
+}
+
+.project-info {
+  padding: 18px;
+}
+
+.project-info h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty-card {
+  min-height: 280px;
+  background: #171717;
+  border: 1px dashed #444;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+.empty-card strong {
+  display: block;
+  color: var(--accent);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.services {
+  background: #121212;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.service-number {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.service h3 {
+  font-size: 20px;
+  margin: 18px 0 10px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-grid p {
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+.about-box {
+  padding: 35px;
+  background: var(--accent);
+  color: #101010;
+  border-radius: 10px;
+}
+
+.about-box h3 {
+  font-size: 30px;
+}
+
+.about-box p {
+  color: #303d1a;
+}
+
+.contact-box {
+  background: #171717;
+  border: 1px solid var(--border);
+  padding: 60px 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 20px auto 28px;
+  max-width: 450px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-intro {
+  padding: 70px 0 35px;
+}
+
+.page-intro h1 {
+  font-size: clamp(38px, 6vw, 62px);
+}
+
+.page-intro p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.back-home {
+  margin-top: 25px;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 0;
+  }
+
+  .hero-image {
+    min-height: 280px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #101010;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links button {
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .logo-mark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .hero-image {
+    min-height: 240px;
+  }
+
+  .hero-placeholder strong {
+    font-size: 75px;
+  }
+
+  .about-box {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo" data-page="home">
+        <div class="logo-mark">GL</div>
+        <span>GL Creatives.</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><button class="active" data-page="home">Home</button></li>
+        <li><button data-page="flyers">Flyers</button></li>
+        <li><button data-page="branding">Branding</button></li>
+        <li><button data-page="social">Social Media</button></li>
+        <li><button data-page="other">Other Designs</button></li>
+        <li><button data-page="contact">Contact</button></li>
+      </ul>
+
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home">
+
+  <section class="container hero">
+    <div>
+      <div class="tag">Graphic Designer & Visual Creator</div>
+
+      <h1>
+        Turning ideas<br>
+        into <span>visual</span><br>
+        experiences.
+      </h1>
+
+      <p>
+        Creative designs, thoughtful branding and visuals
+        that help businesses stand out and leave a lasting
+        impression.
+      </p>
+
+      <button class="btn" data-page="flyers">
+        Explore My Work ↗
+      </button>
+
+      <button class="btn btn-outline" data-page="contact">
+        Contact Me
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-placeholder">
+        <strong>GL</strong>
+        <p>CREATIVITY WITHOUT LIMITS</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-heading">
+      <div class="tag">Selected Projects</div>
+      <h2>My Creative Work</h2>
+      <p>A selection of graphic design projects.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/641020216795551.67863ff60b69a.jpg"
+            alt="Graphic design portfolio sample"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Promotional Design</h3>
+          <p>Graphic design sample</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://cdn.dribbble.com/userupload/48797821/file/6ab4abf865a936980cac42b30f4ea4cf.png?resize=1600x1200"
+            alt="Promotional poster design sample"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Creative Poster</h3>
+          <p>Promotional poster sample</p>
+        </div>
+      </article>
+
+      <button class="empty-card" data-page="flyers">
+        <span>
+          <strong>View All Flyers ↗</strong>
+          Explore more of my design work.
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="container">
+      <div class="section-heading">
+        <div class="tag">What I Do</div>
+        <h2>Design Services</h2>
+      </div>
+
+      <div class="service-grid">
+
+        <div class="service">
+          <div class="service-number">01 / BRANDING</div>
+          <h3>Brand Identity</h3>
+          <p>
+            Logos, brand colours, typography and visual
+            identities that help businesses stand out.
+          </p>
+          <br>
+          <button class="btn btn-outline" data-page="branding">
+            View Branding
+          </button>
+        </div>
+
+        <div class="service">
+          <div class="service-number">02 / MARKETING</div>
+          <h3>Flyer Design</h3>
+          <p>
+            Promotional flyers, business adverts, event
+            posters and product designs.
+          </p>
+          <br>
+          <button class="btn btn-outline" data-page="flyers">
+            View Flyers
+          </button>
+        </div>
+
+        <div class="service">
+          <div class="service-number">03 / DIGITAL</div>
+          <h3>Social Media Design</h3>
+          <p>
+            Social media graphics, campaign visuals
+            and digital content for brands.
+          </p>
+          <br>
+          <button class="btn btn-outline" data-page="social">
+            View Social Designs
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="about-grid">
+      <div>
+        <div class="tag">A Little About Me</div>
+        <h2>Designing with <span>purpose.</span></h2>
+
+        <p>
+          I'm the creative mind behind GL créatives,
+          passionate about transforming ideas into
+          beautiful and effective visual designs.
+        </p>
+
+        <p>
+          My goal is to help businesses communicate
+          their message, connect with their audience
+          and build a memorable brand.
+        </p>
+
+        <button class="btn" data-page="contact">
+          Let's Work Together ↗
+        </button>
+      </div>
+
+      <div class="about-box">
+        <h3>Good design is more than how it looks.</h3>
+        <p>
+          It's about how it communicates, how it connects,
+          and how it makes people remember your brand.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FLYERS PAGE -->
+<div class="page" id="flyers">
+  <section class="container">
+    <div class="page-intro">
+      <div class="tag">Portfolio / Flyers</div>
+      <h1>Flyer <span>Designs.</span></h1>
+      <p>Promotional designs, event flyers and creative adverts.</p>
+      <button class="btn back-home" data-page="home">← Back Home</button>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/641020216795551.67863ff60b69a.jpg"
+            alt="Promotional graphic design"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Promotional Design</h3>
+          <p>Graphic design sample</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://cdn.dribbble.com/userupload/48797821/file/6ab4abf865a936980cac42b30f4ea4cf.png?resize=1600x1200"
+            alt="Event poster design"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Creative Poster</h3>
+          <p>Event and promotional design</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<!-- BRANDING PAGE -->
+<div class="page" id="branding">
+  <section class="container">
+    <div class="page-intro">
+      <div class="tag">Portfolio / Branding</div>
+      <h1>Brand <span>Identity.</span></h1>
+      <p>Logos, brand identities and visual branding projects.</p>
+      <button class="btn back-home" data-page="home">← Back Home</button>
+    </div>
+
+    <div class="project-grid">
+      <div class="empty-card">
+        <span>
+          <strong>Branding Projects</strong>
+          Your branding samples will appear here.
+        </span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SOCIAL MEDIA PAGE -->
+<div class="page" id="social">
+  <section class="container">
+    <div class="page-intro">
+      <div class="tag">Portfolio / Social Media</div>
+      <h1>Social Media <span>Designs.</span></h1>
+      <p>Digital graphics, social media campaigns and content designs.</p>
+      <button class="btn back-home" data-page="home">← Back Home</button>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/641020216795551.67863ff60b69a.jpg"
+            alt="Social media poster sample"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Social Media Poster</h3>
+          <p>Promotional poster sample</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://cdn.dribbble.com/userupload/48797821/file/6ab4abf865a936980cac42b30f4ea4cf.png?resize=1600x1200"
+            alt="Social media advertising sample"
+            loading="lazy"
+          >
+        </div>
+        <div class="project-info">
+          <h3>Social Media Graphics</h3>
+          <p>Digital advertising sample</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<!-- OTHER DESIGNS PAGE -->
+<div class="page" id="other">
+  <section class="container">
+    <div class="page-intro">
+      <div class="tag">Portfolio / Other Designs</div>
+      <h1>Other <span>Projects.</span></h1>
+      <p>More creative work and graphic design projects.</p>
+      <button class="btn back-home" data-page="home">← Back Home</button>
+    </div>
+
+    <div class="project-grid">
+      <div class="empty-card">
+        <span>
+          <strong>More Projects</strong>
+          More of your designs will appear here.
+        </span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="contact">
+  <section class="container">
+    <div class="contact-box">
+      <div class="tag">Let's Work Together</div>
+      <h2>Have a project in mind?</h2>
+
+      <p>
+        Need a professional design for your business,
+        brand or next big idea? Send me a message on WhatsApp.
+      </p>
+
+      <a
+        class="btn"
+        href="https://wa.me/2349051072440"
+        target="_blank"
+        rel="noopener"
+      >
+        Contact Me on WhatsApp ↗
+      </a>
+
+      <p>WhatsApp: +234 905 107 2440</p>
+
+      <button class="btn btn-outline" data-page="home">
+        Back to Home
+      </button>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 GL Creatives. All rights reserved.</div>
+    <div>Designed with creativity.</div>
+  </div>
+</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const pageButtons = document.querySelectorAll("[data-page]");
+const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+
+function showPage(pageName) {
+  pages.forEach(page => {
+    page.classList.toggle(
+      "active",
+      page.id === pageName
+    );
+  });
+
+  document.querySelectorAll(".nav-links button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
+  });
+
+  navLinks.classList.remove("show");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+pageButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
